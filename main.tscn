@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3 uid="uid://eooq02ahjdag"]
+
+[ext_resource type="Script" uid="uid://c320vdhygu748" path="res://bird_body_2d.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dgb6qnpp6x2ir" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Texture2D" uid="uid://c70tys10gsmfg" path="res://Flappy Bird Assets/Player/StyleBird1/Bird1-1.png" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://8whedqdtcp7k" path="res://pipe_pair.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://ckwq57c38f2u4" path="res://Flappy Bird Assets/Tiles/Style 1/PipeStyle1.png" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(103, 67)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
+atlas = ExtResource("2_h2yge")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_h2yge")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_h2yge")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_h2yge")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kek77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lquwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1bvp3"]
+diffuse_texture = ExtResource("3_h2yge")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(94.5, 214.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(85, 235.5)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_lquwl")
+
+[node name="birdBody2d" type="CharacterBody2D" parent="."]
+script = ExtResource("1_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="birdBody2d"]
+position = Vector2(262, 303)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="birdBody2d"]
+texture_filter = 3
+position = Vector2(258, 299)
+scale = Vector2(6.5624995, 5.3125)
+sprite_frames = SubResource("SpriteFrames_kek77")
+frame_progress = 0.9787771
+
+[node name="pipePair" type="Node2D" parent="."]
+script = ExtResource("3_1bvp3")
+
+[node name="pipeTop" type="StaticBody2D" parent="pipePair"]
+
+[node name="pipeTopSprite" type="Sprite2D" parent="pipePair/pipeTop"]
+position = Vector2(471, 108.99999)
+scale = Vector2(3.125, 2.765823)
+texture = SubResource("CanvasTexture_1bvp3")
+region_enabled = true
+region_rect = Rect2(0, 0.5, 32, 79)
+
+[node name="CollisionShapePipeTop" type="CollisionShape2D" parent="pipePair/pipeTop"]
+position = Vector2(470.75, 111.75)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="pipeBottom" type="StaticBody2D" parent="pipePair"]
+
+[node name="pipeBottomSprite" type="Sprite2D" parent="pipePair/pipeBottom"]
+position = Vector2(463, 530)
+scale = Vector2(2.887097, 3.0194805)
+texture = ExtResource("3_h2yge")
+region_enabled = true
+region_rect = Rect2(0, 0, 31.27298, 77.72757)
+
+[node name="CollisionShapePipeBottom" type="CollisionShape2D" parent="pipePair/pipeBottom"]
+position = Vector2(461.5, 532.25)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="pipeSpawner" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
